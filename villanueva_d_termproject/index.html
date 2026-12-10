@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The turning points that shaped modern aviation, told through the air traffic control rooms of each era.">
+  <title>&lt;p&gt;lane and simple&lt;/p&gt; | Main Tower</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- departures board, same on every page -->
+  <header class="board">
+    <div class="board-top">
+      <a href="index.html" class="site-title">&lt;p&gt;lane and simple&lt;/p&gt;</a>
+      <span class="board-label">DEPARTURES</span>
+    </div>
+    <nav class="flights" aria-label="Eras">
+      <ul>
+        <li><a href="pioneers.html"><span class="flt">FLT 1903</span><span class="dest">THE PIONEERS</span><span class="status">ON TIME</span></a></li>
+        <li><a href="faster-higher.html"><span class="flt">FLT 1929</span><span class="dest">FASTER &amp; HIGHER</span><span class="status">ON TIME</span></a></li>
+        <li><a href="jet-age.html"><span class="flt">FLT 1952</span><span class="dest">THE JET AGE</span><span class="status">ON TIME</span></a></li>
+        <li><a href="digital.html"><span class="flt">FLT 1978</span><span class="dest">DIGITAL COCKPIT</span><span class="status">ON TIME</span></a></li>
+        <li><a href="modern.html"><span class="flt">FLT 2001</span><span class="dest">MODERN SKIES</span><span class="status">ON TIME</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <nav class="subnav" aria-label="Page sections">
+    <a href="#tower">Main Tower</a>
+    <a href="#welcome">Welcome</a>
+    <a href="timeline.html">Complete Timeline</a>
+    <a href="liner-notes.html">Liner Notes</a>
+  </nav>
+
+  <main>
+
+    <!-- modern control room -->
+    <section id="tower" class="scene scene-tower">
+      <h1 class="scene-title">Main Tower <span>&#9654; PLAY</span></h1>
+
+      <!-- drawing only, aria-hidden so screen readers skip it -->
+      <div class="scene-art" aria-hidden="true">
+        <div class="tower-window">
+          <div class="cloud tower-cloud-1"></div>
+          <div class="cloud tower-cloud-2"></div>
+          <div class="skyline"></div>
+          <div class="tower-ground"></div>
+          <div class="tower-runway"></div>
+          <div class="taxi-plane"></div>
+          <div class="tower-plane"></div>
+        </div>
+        <div class="tower-mullion tower-mullion-1"></div>
+        <div class="tower-mullion tower-mullion-2"></div>
+        <div class="tower-mullion tower-mullion-3"></div>
+
+        <!-- scrolling sign so people know what to do -->
+        <div class="ticker"><p>ATIS INFO: PICK AN ERA OFF THE DESK &middot; MEDIA GETS NEWER LEFT TO RIGHT &middot; VHS = COMPLETE HISTORY &middot;</p></div>
+
+        <div class="map-screen map-screen-1">
+          <div class="radar-ring"></div>
+          <div class="blip blip-1"></div><span class="map-tag map-tag-1">AAL214 350</span>
+          <div class="blip blip-2"></div><span class="map-tag map-tag-2">UAL88 120</span>
+        </div>
+        <div class="map-screen map-screen-2">
+          <div class="radar-ring"></div>
+          <div class="blip blip-3"></div><span class="map-tag map-tag-3">SWA1903 080</span>
+        </div>
+        <div class="map-screen map-screen-3">
+          <div class="radar-ring"></div>
+          <div class="blip blip-4"></div><span class="map-tag map-tag-4">DAL747 240</span>
+          <div class="blip blip-5"></div>
+        </div>
+
+        <!-- little tv + vcr for the vhs tape -->
+        <div class="crt-tv"><div class="tv-screen"><span>&#9654; PLAY</span></div></div>
+        <div class="vcr"><span>12:00</span></div>
+
+        <div class="tower-desk"></div>
+      </div>
+
+      <!-- media on the desk, each one goes to an era -->
+      <a href="pioneers.html" class="media media-reel" data-era="The Pioneers">
+        <span class="media-label">1903 &middot; Pioneers</span>
+      </a>
+      <a href="faster-higher.html" class="media media-record" data-era="Faster &amp; Higher">
+        <span class="media-label">1929 &middot; Faster &amp; Higher</span>
+      </a>
+      <a href="jet-age.html" class="media media-cassette" data-era="The Jet Age">
+        <span class="media-label">1952 &middot; Jet Age</span>
+      </a>
+      <a href="digital.html" class="media media-floppy" data-era="The Digital Cockpit">
+        <span class="media-label">1978 &middot; Digital Cockpit</span>
+      </a>
+      <a href="modern.html" class="media media-dvd" data-era="Modern Skies">
+        <span class="media-label">2001 &middot; Modern Skies</span>
+      </a>
+      <a href="timeline.html" class="media media-vhs" data-era="The Complete History">
+        <span class="media-label">The Complete History</span>
+      </a>
+    </section>
+
+    <section id="welcome" class="content">
+      <h2>Welcome to the Tower</h2>
+      <p>
+        This is a modern air traffic control room. Getting here took over a hundred years,
+        starting with two brothers flying 120 feet over a beach in North Carolina in 1903.
+        Since then there have been new planes, broken records, accidents that changed the
+        rules, and a whole system built to keep thousands of flights a day from running into
+        each other.
+      </p>
+      <p>
+        I didn't want to list every plane ever made, so this site sticks to the
+        <strong>turning points</strong>, the moments that changed how we fly. Each era has its
+        own control room. The first one is just an airfield, since air traffic control
+        didn't exist yet.
+      </p>
+
+      <h3>How to get around</h3>
+      <ul class="how-to">
+        <li><strong>Click something on the desk</strong> to go to that era. The media gets newer as you go: film reel, record, cassette, floppy disk, DVD.</li>
+        <li><strong>The departures board</strong> at the top goes to any era from any page.</li>
+        <li><strong>On each era page</strong>, click the objects in the room to jump to that turning point, or use the links under the board.</li>
+        <li><strong>Lost?</strong> The &#9992; button in the corner always brings you back here.</li>
+      </ul>
+
+      <!-- callsign check in, see script.js -->
+      <div class="checkin">
+        <h3>Check in with the Tower</h3>
+        <p>Every pilot needs a callsign before takeoff.</p>
+        <button type="button" id="checkin-btn" class="btn">Request clearance</button>
+        <p id="checkin-msg" class="checkin-msg" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <a href="index.html" class="rtb" title="Return to Base">&#9992; <span>Return to Base</span></a>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dakota Villanueva &middot; CIS 181 Term Project &middot; <a href="liner-notes.html">Liner Notes &amp; Sources</a></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

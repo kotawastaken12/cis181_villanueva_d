@@ -1,0 +1,2191 @@
+/* <p>lane and simple</p> - CIS 181 term project
+   Dakota Villanueva */
+
+
+/* basics */
+
+/* smooth scrolling for the jump links, found this on MDN */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #e9edf2;
+  color: #2b2f36;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 100%;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: #1c2a3b;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.75em;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 1.2em;
+  margin-top: 1.5em;
+}
+
+a {
+  color: #2a6ebb;
+}
+
+a:hover,
+a:focus {
+  color: #d9822b;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* header / departures board */
+
+.board {
+  background: linear-gradient(#34495e, #1f2d3d);
+  padding: 0.75em 3%;
+  border-bottom: 3px solid #f2a541;
+}
+
+.board-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6em;
+}
+
+.site-title {
+  color: #ffffff;
+  font-size: 1.5em;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-title:hover,
+.site-title:focus {
+  color: #f2a541;
+}
+
+.board-label {
+  color: #f2a541;
+  font-size: 0.85em;
+  letter-spacing: 0.2em;
+}
+
+.flights ul {
+  display: flex;
+  gap: 0.4em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.flights li {
+  flex: 1;
+}
+
+.flights a {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4em 0.6em;
+  background-color: #17212c;
+  border: 1px solid #3c5068;
+  border-radius: 4px;
+  color: #f2a541;
+  font-size: 0.85em;
+  text-decoration: none;
+}
+
+.flights .flt {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.flights .status {
+  color: #7fd6a4;
+  font-size: 0.85em;
+}
+
+/* .current gets added on whatever era page you're on */
+.flights a:hover,
+.flights a:focus,
+.flights a.current {
+  background-color: #f2a541;
+  color: #17212c;
+}
+
+.flights a:hover .flt,
+.flights a:hover .status,
+.flights a:focus .flt,
+.flights a:focus .status,
+.flights a.current .flt,
+.flights a.current .status {
+  color: #17212c;
+}
+
+
+/* sub nav */
+
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em 1.5em;
+  padding: 0.6em 3%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #d5dbe3;
+}
+
+.subnav a {
+  color: #2a6ebb;
+  font-size: 0.9em;
+  text-decoration: none;
+}
+
+.subnav a:hover,
+.subnav a:focus {
+  color: #d9822b;
+  text-decoration: underline;
+}
+
+
+/* main content */
+
+main {
+  width: 94%;
+  max-width: 64em;
+  margin: 0 auto;
+  padding-bottom: 3em;
+}
+
+.content {
+  margin-top: 2em;
+  padding: 1.5em 5%;
+  background-color: #ffffff;
+  border: 1px solid #d5dbe3;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.how-to li {
+  margin-bottom: 0.5em;
+}
+
+
+/* buttons */
+
+.btn {
+  padding: 0.5em 1.2em;
+  background: linear-gradient(#f7bd63, #e8962e);
+  border: 1px solid #c97a1e;
+  border-radius: 4px;
+  color: #2b2f36;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus {
+  background: linear-gradient(#f9cc85, #f0a548);
+}
+
+.checkin {
+  margin-top: 2em;
+  padding: 1em 5%;
+  background-color: #f6f8fb;
+  border: 1px dashed #9fb3c8;
+  border-radius: 6px;
+}
+
+.checkin-msg {
+  min-height: 1.6em;
+  color: #2f8a57;
+  font-weight: bold;
+}
+
+
+/* return to base button, fixed so it follows you down the page */
+
+.rtb {
+  position: fixed;
+  right: 1em;
+  bottom: 1em;
+  z-index: 10;
+  padding: 0.5em 0.9em;
+  background: linear-gradient(#f7bd63, #e8962e);
+  border: 1px solid #c97a1e;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  color: #2b2f36;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.rtb:hover,
+.rtb:focus {
+  background: linear-gradient(#f9cc85, #f0a548);
+  color: #2b2f36;
+}
+
+
+/* footer */
+
+.footer {
+  padding: 1em 3% 4em;
+  background: linear-gradient(#34495e, #1f2d3d);
+  color: #c9d3de;
+  font-size: 0.85em;
+  text-align: center;
+}
+
+.footer a {
+  color: #f2a541;
+}
+
+
+/* scenes
+   the scene is position relative and everything inside it is absolute,
+   using percents so it stretches with the screen */
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 32em;
+  margin-top: 2em;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.scene-title {
+  position: absolute;
+  top: 0.6em;
+  left: 0.8em;
+  z-index: 3;
+  margin: 0;
+  padding: 0.2em 0.6em;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 1em;
+}
+
+.scene-title span {
+  margin-left: 0.5em;
+  color: #ff6b6b;
+}
+
+/* the drawing layer, if I switch to real photos this is the part that gets replaced */
+.scene-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* media on the desk (these are the links)
+   .spot is the same thing but on the era pages */
+
+.media,
+.spot {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  text-decoration: none;
+}
+
+.media-label {
+  position: absolute;
+  bottom: 110%;
+  left: -1em;
+  padding: 0.1em 0.4em;
+  background-color: #f2a541;
+  border-radius: 3px;
+  color: #17212c;
+  font-size: 0.75em;
+  font-weight: bold;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* lifts it off the desk a little */
+.media:hover,
+.media:focus,
+.spot:hover,
+.spot:focus {
+  margin-bottom: 0.5em;
+  outline: none;
+}
+
+.media:hover .media-label,
+.media:focus .media-label,
+.spot:hover .media-label,
+.spot:focus .media-label {
+  opacity: 1;
+}
+
+/* film reel */
+.media-reel {
+  width: 3.5em;
+  height: 3.5em;
+  background-color: #888888;
+  border: 0.25em solid #555555;
+  border-radius: 50%;
+}
+
+.media-reel::after {
+  content: "";
+  position: absolute;
+  top: 35%;
+  left: 35%;
+  width: 30%;
+  height: 30%;
+  background-color: #222222;
+  border-radius: 50%;
+}
+
+/* record */
+.media-record {
+  width: 3.9em;
+  height: 3.9em;
+  background-color: #111111;
+  border: 2px solid #444444;
+  border-radius: 50%;
+}
+
+.media-record::after {
+  content: "";
+  position: absolute;
+  top: 33%;
+  left: 33%;
+  width: 34%;
+  height: 34%;
+  background-color: #c0392b;
+  border-radius: 50%;
+}
+
+/* cassette */
+.media-cassette {
+  width: 4.4em;
+  height: 2.8em;
+  background-color: #e8e2d0;
+  border: 3px solid #333333;
+  border-radius: 4px;
+}
+
+.media-cassette::before,
+.media-cassette::after {
+  content: "";
+  position: absolute;
+  top: 32%;
+  width: 0.75em;
+  height: 0.75em;
+  background-color: #333333;
+  border-radius: 50%;
+}
+
+.media-cassette::before {
+  left: 20%;
+}
+
+.media-cassette::after {
+  right: 20%;
+}
+
+/* floppy */
+.media-floppy {
+  width: 3.3em;
+  height: 3.3em;
+  background-color: #1f3b73;
+  border: 2px solid #111111;
+}
+
+.media-floppy::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28%;
+  width: 42%;
+  height: 30%;
+  background-color: #bbbbbb;
+}
+
+/* dvd */
+.media-dvd {
+  width: 3.6em;
+  height: 3.6em;
+  background-color: #d6dbe3;
+  border: 2px solid #9aa3b1;
+  border-radius: 50%;
+}
+
+.media-dvd::after {
+  content: "";
+  position: absolute;
+  top: 40%;
+  left: 40%;
+  width: 20%;
+  height: 20%;
+  background-color: #3d3f45;
+  border-radius: 50%;
+}
+
+/* vhs */
+.media-vhs {
+  width: 6em;
+  height: 3.3em;
+  background-color: #1a1a1a;
+  border: 2px solid #000000;
+}
+
+.media-vhs::after {
+  content: "COMPLETE HISTORY";
+  position: absolute;
+  top: 28%;
+  left: 8%;
+  width: 84%;
+  padding: 0.3em 0;
+  background-color: #ffffff;
+  color: #111111;
+  font-size: 0.5em;
+  font-weight: bold;
+  text-align: center;
+}
+
+
+/* main tower (home page) */
+
+.scene-tower {
+  background-color: #2a3a4d;
+}
+
+.tower-window {
+  position: absolute;
+  top: 12%;
+  left: 3%;
+  width: 94%;
+  height: 36%;
+  overflow: hidden;
+  background: linear-gradient(#7fb8e6, #dcefff);
+  border: 0.5em solid #3c5068;
+}
+
+.tower-cloud-1 { top: 12%; left: 8%; width: 6em; }
+.tower-cloud-2 { top: 22%; left: 62%; width: 4.5em; }
+
+/* city way off in the distance */
+.skyline {
+  position: absolute;
+  bottom: 30%;
+  left: 55%;
+  width: 40%;
+  height: 22%;
+  background-color: #8ea3b8;
+  border-radius: 0.2em 0.2em 0 0;
+}
+
+.skyline::before,
+.skyline::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  background-color: #8ea3b8;
+}
+
+.skyline::before { left: 15%; width: 12%; height: 80%; }
+.skyline::after  { left: 55%; width: 8%;  height: 130%; }
+
+.tower-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 32%;
+  background-color: #6d8f55;
+}
+
+/* dashed border on the sides works as runway edge lights */
+.tower-runway {
+  position: absolute;
+  bottom: 10%;
+  left: 10%;
+  width: 80%;
+  height: 10%;
+  background-color: #555555;
+  border-top: 0.25em dotted #ffe27a;
+  border-bottom: 0.25em dotted #ffe27a;
+}
+
+.taxi-plane {
+  position: absolute;
+  bottom: 13%;
+  left: 30%;
+  width: 3em;
+  height: 0.6em;
+  background-color: #ffffff;
+  border-radius: 0.3em;
+}
+
+.tower-plane {
+  position: absolute;
+  top: 25%;
+  left: 10%;
+  width: 4em;
+  height: 0.7em;
+  background-color: #ffffff;
+  border-radius: 0.35em;
+  animation: fly-by 14s linear infinite;
+}
+
+/* wing */
+.tower-plane::after {
+  content: "";
+  position: absolute;
+  top: -0.4em;
+  left: 35%;
+  width: 0.9em;
+  height: 1.5em;
+  background-color: #e3e3e3;
+}
+
+.tower-mullion {
+  position: absolute;
+  top: 12%;
+  width: 0.5em;
+  height: 37%;
+  background-color: #3c5068;
+}
+
+.tower-mullion-1 { left: 26%; }
+.tower-mullion-2 { left: 50%; }
+.tower-mullion-3 { left: 74%; }
+
+/* led sign above the window, the text slides across */
+.ticker {
+  position: absolute;
+  top: 2%;
+  left: 24%;
+  width: 73%;
+  height: 7%;
+  overflow: hidden;
+  background-color: #111111;
+  border: 0.15em solid #3c5068;
+  border-radius: 3px;
+}
+
+.ticker p {
+  margin: 0;
+  padding-top: 0.2em;
+  color: #f2a541;
+  font-size: 0.8em;
+  font-weight: bold;
+  white-space: nowrap;
+  animation: ticker 18s linear infinite;
+}
+
+/* modern displays are dark blue with white tags,
+   different from the green 80s screens */
+.map-screen {
+  position: absolute;
+  top: 51%;
+  width: 21%;
+  height: 20%;
+  overflow: hidden;
+  background-color: #0d2238;
+  border: 0.35em solid #4a5566;
+  border-radius: 0.3em;
+}
+
+.map-screen-1 { left: 4%; }
+.map-screen-2 { left: 29%; }
+.map-screen-3 { left: 54%; }
+
+.radar-ring {
+  position: absolute;
+  top: 10%;
+  left: 30%;
+  width: 40%;
+  height: 80%;
+  border: 1px solid #5fb3f0;
+  border-radius: 50%;
+}
+
+.blip {
+  position: absolute;
+  width: 0.4em;
+  height: 0.4em;
+  background-color: #ffffff;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+.blip-1 { top: 30%; left: 40%; }
+.blip-2 { top: 62%; left: 62%; animation-delay: 0.7s; }
+.blip-3 { top: 45%; left: 35%; animation-delay: 1.2s; }
+.blip-4 { top: 25%; left: 55%; animation-delay: 0.4s; }
+.blip-5 { top: 66%; left: 40%; animation-delay: 1.6s; }
+
+.map-tag {
+  position: absolute;
+  color: #bfe3ff;
+  font-size: 0.55em;
+  white-space: nowrap;
+}
+
+.map-tag-1 { top: 22%; left: 47%; }
+.map-tag-2 { top: 70%; left: 8%; }
+.map-tag-3 { top: 38%; left: 43%; }
+.map-tag-4 { top: 17%; left: 6%; }
+
+/* old tv on the desk, the vhs goes in front of it */
+.crt-tv {
+  position: absolute;
+  bottom: 33%;
+  left: 79%;
+  width: 7.5em;
+  height: 5.5em;
+  background-color: #2b2b2b;
+  border: 0.3em solid #1a1a1a;
+  border-radius: 0.5em;
+}
+
+.tv-screen {
+  position: absolute;
+  top: 0.4em;
+  left: 0.5em;
+  width: 5em;
+  height: 4em;
+  background: repeating-linear-gradient(#1c2b38, #1c2b38 2px, #273a4b 2px, #273a4b 4px);
+  border-radius: 0.6em;
+}
+
+.tv-screen span {
+  position: absolute;
+  top: 0.3em;
+  left: 0.3em;
+  color: #8ef0b0;
+  font-size: 0.6em;
+  font-weight: bold;
+  animation: blink 1.5s infinite;
+}
+
+/* knobs on the side */
+.crt-tv::after {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  right: 0.4em;
+  width: 0.8em;
+  height: 0.8em;
+  background-color: #777777;
+  border-radius: 50%;
+  box-shadow: 0 1.4em 0 #777777;
+}
+
+.vcr {
+  position: absolute;
+  bottom: 28%;
+  left: 78%;
+  width: 9em;
+  height: 1.3em;
+  background-color: #1f1f1f;
+  border: 0.15em solid #000000;
+}
+
+.vcr span {
+  position: absolute;
+  top: 0.1em;
+  right: 0.5em;
+  color: #ff5a5a;
+  font-size: 0.6em;
+  animation: blink 1s infinite;   /* blinking 12:00 like every vcr ever */
+}
+
+.tower-desk {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 26%;
+  background-color: #4a4d55;
+  border-top: 0.6em solid #61656e;
+}
+
+
+/* where each one sits on the desk */
+.scene-tower .media-reel     { left: 7%;  bottom: 8%; }
+.scene-tower .media-record   { left: 22%; bottom: 7%; }
+.scene-tower .media-cassette { left: 39%; bottom: 10%; }
+.scene-tower .media-floppy   { left: 55%; bottom: 9%; }
+.scene-tower .media-dvd      { left: 69%; bottom: 8%; }
+.scene-tower .media-vhs      { left: 83%; bottom: 9%; }
+
+
+/* objects in the era rooms */
+
+/* telegram */
+.obj-telegram {
+  width: 4.2em;
+  height: 2.8em;
+  background-color: #f4e7b8;
+  border: 2px solid #a8893a;
+}
+
+.obj-telegram::before,
+.obj-paper::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0.5em;
+  width: 60%;
+  height: 0.35em;
+  background-color: #a8893a;
+}
+
+.obj-telegram::after,
+.obj-paper::after {
+  content: "";
+  position: absolute;
+  top: 1.3em;
+  left: 0.5em;
+  width: 75%;
+  height: 0.7em;
+  border-top: 2px solid #888888;
+  border-bottom: 2px solid #888888;
+}
+
+/* newspaper / papers */
+.obj-paper {
+  width: 4.2em;
+  height: 3em;
+  background-color: #f3efe6;
+  border: 1px solid #999999;
+}
+
+.obj-paper::before {
+  background-color: #333333;
+}
+
+/* ticket */
+.obj-ticket {
+  width: 4.2em;
+  height: 2em;
+  background-color: #f39c4a;
+  border: 2px dashed #7a3d0a;
+}
+
+/* signal flags */
+.obj-flags {
+  width: 2.6em;
+  height: 4.5em;
+  border-left: 0.25em solid #555555;
+}
+
+.obj-flags::before,
+.obj-flags::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 2em;
+  height: 1.2em;
+}
+
+.obj-flags::before {
+  top: 0;
+  background-color: #d94b3d;
+}
+
+.obj-flags::after {
+  top: 1.5em;
+  background-color: #3a9a4a;
+}
+
+/* timetable */
+.obj-timetable {
+  width: 3.6em;
+  height: 4.4em;
+  background-color: #ffffff;
+  border: 1px solid #999999;
+}
+
+.obj-timetable::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0.8em;
+  background-color: #2a6ebb;
+}
+
+/* blueprint */
+.obj-blueprint {
+  width: 5em;
+  height: 3.4em;
+  background-color: #2b5ea8;
+  border: 2px solid #1b3d70;
+}
+
+.obj-blueprint::before {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: 0.4em;
+  width: 70%;
+  height: 55%;
+  border: 1px dashed #ffffff;
+}
+
+/* classified folder */
+.obj-folder {
+  width: 4.6em;
+  height: 3.2em;
+  background-color: #d8b56a;
+  border: 2px solid #8a6d2b;
+}
+
+.obj-folder::after {
+  content: "CLASSIFIED";
+  position: absolute;
+  top: 35%;
+  left: 8%;
+  padding: 0 0.2em;
+  border: 1px solid #c0392b;
+  color: #c0392b;
+  font-size: 0.5em;
+  font-weight: bold;
+}
+
+/* small radar scope */
+.obj-scope {
+  width: 4em;
+  height: 4em;
+  background-color: #031207;
+  border: 0.3em solid #6b6f66;
+  border-radius: 50%;
+}
+
+.obj-scope::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  height: 50%;
+  border: 1px solid #39ff74;
+  border-radius: 50%;
+}
+
+/* flight strip */
+.obj-strip {
+  width: 6em;
+  height: 1.4em;
+  background-color: #f3efe2;
+  border: 2px solid #8a6d3b;
+  border-left: 0.6em solid #4a90d9;
+}
+
+/* logbook */
+.obj-logbook {
+  width: 3.8em;
+  height: 3em;
+  background-color: #6b1f1f;
+  border: 2px solid #2a0c0c;
+  border-left: 0.5em solid #3b1010;
+}
+
+/* poster on the wall */
+.obj-poster {
+  width: 4.5em;
+  height: 6em;
+  background: linear-gradient(#5aa0d6, #d7ecf8);
+  border: 0.3em solid #ffffff;
+}
+
+.obj-poster::after {
+  content: "CONCORDE";
+  position: absolute;
+  bottom: 0.3em;
+  left: 0;
+  width: 100%;
+  color: #1c2a3b;
+  font-size: 0.55em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* price tag */
+.obj-tag {
+  width: 4em;
+  height: 2em;
+  background-color: #f2d04a;
+  border: 2px solid #8a7420;
+  border-radius: 0.3em;
+}
+
+.obj-tag::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0.3em;
+  width: 0.5em;
+  height: 0.5em;
+  background-color: #55585e;
+  border-radius: 50%;
+}
+
+.obj-tag::after {
+  content: "$";
+  position: absolute;
+  top: 0.1em;
+  left: 1.6em;
+  color: #5a4a10;
+  font-weight: bold;
+}
+
+/* side stick */
+.obj-stick {
+  width: 2.4em;
+  height: 4em;
+}
+
+.obj-stick::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2.4em;
+  height: 1em;
+  background-color: #333333;
+  border-radius: 0.3em;
+}
+
+.obj-stick::after {
+  content: "";
+  position: absolute;
+  bottom: 0.8em;
+  left: 0.9em;
+  width: 0.6em;
+  height: 3em;
+  background-color: #222222;
+  border-radius: 0.3em;
+}
+
+/* id badge */
+.obj-badge {
+  width: 3em;
+  height: 4em;
+  background-color: #ffffff;
+  border: 2px solid #2a6ebb;
+  border-radius: 0.3em;
+}
+
+.obj-badge::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0.7em;
+  width: 1.4em;
+  height: 1.4em;
+  background-color: #9aa3b1;
+}
+
+.obj-badge::after {
+  content: "";
+  position: absolute;
+  top: 2.4em;
+  left: 0.4em;
+  width: 70%;
+  height: 0.3em;
+  background-color: #2a6ebb;
+}
+
+/* model plane */
+.obj-model {
+  width: 5em;
+  height: 1em;
+  background-color: #ffffff;
+  border-radius: 0.5em;
+}
+
+.obj-model::after {
+  content: "";
+  position: absolute;
+  top: -0.6em;
+  left: 40%;
+  width: 1em;
+  height: 2.2em;
+  background-color: #dddddd;
+}
+
+/* carbon fiber sample */
+.obj-sample {
+  width: 4em;
+  height: 3em;
+  background-color: #2b2b2b;
+  border: 0.3em solid #555555;
+}
+
+.obj-sample::after {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: 0.4em;
+  width: 65%;
+  height: 50%;
+  border: 1px dashed #777777;
+}
+
+/* tablet */
+.obj-tablet {
+  width: 4.6em;
+  height: 3.2em;
+  background-color: #111111;
+  border: 0.3em solid #333333;
+  border-radius: 0.4em;
+}
+
+.obj-tablet::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  left: 20%;
+  width: 0.4em;
+  height: 0.4em;
+  background-color: #39ff74;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+
+/* signs on the walls so you can tell where you are */
+
+.plaque {
+  position: absolute;
+  top: 4%;
+  right: 3%;
+  z-index: 1;
+  padding: 0.3em 0.8em;
+  background-color: #b8913f;
+  border: 0.2em solid #6e5320;
+  border-radius: 3px;
+  color: #2b1c0e;
+  font-size: 0.8em;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+.plaque-dark {
+  background-color: #1d231b;
+  border-color: #59654f;
+  color: #cfe8c7;
+}
+
+
+/* pioneers - the beach at kill devil hills */
+
+.scene-pioneers {
+  background: linear-gradient(#8ec5ea, #e6f4fc);
+}
+
+.sun {
+  position: absolute;
+  top: 8%;
+  left: 6%;
+  width: 4em;
+  height: 4em;
+  background-color: #ffd23f;
+  border-radius: 50%;
+}
+
+.cloud {
+  position: absolute;
+  height: 1.6em;
+  background-color: #ffffff;
+  border-radius: 1em;
+}
+
+.cloud-1 { top: 12%; left: 25%; width: 7em; }
+.cloud-2 { top: 20%; left: 52%; width: 5em; }
+
+.dune {
+  position: absolute;
+  bottom: 30%;
+  background-color: #e1cc95;
+  border-radius: 50% 50% 0 0;
+}
+
+.dune-1 { left: -5%; width: 45%; height: 22%; }
+.dune-2 { left: 30%; width: 35%; height: 14%; background-color: #d8c086; }
+
+.sand {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 34%;
+  background-color: #d4bb7e;
+  border-top: 0.3em solid #a8a35a;   /* a little grass line */
+}
+
+/* the wrights' wooden camp building */
+.hangar {
+  position: absolute;
+  bottom: 33%;
+  left: 72%;
+  width: 14em;
+  height: 7em;
+  background-color: #8a5a35;
+  border: 0.25em solid #4d3019;
+}
+
+/* roof is a css triangle made from borders */
+.hangar::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: -0.5em;
+  border-left: 7.5em solid transparent;
+  border-right: 7.5em solid transparent;
+  border-bottom: 3em solid #6b3f22;
+}
+
+.hangar-door {
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 40%;
+  height: 70%;
+  background-color: #3b2412;
+}
+
+.windsock-pole {
+  position: absolute;
+  bottom: 33%;
+  left: 4%;
+  width: 0.3em;
+  height: 9em;
+  background-color: #555555;
+}
+
+.windsock-pole::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0.3em;
+  width: 3.5em;
+  height: 1.2em;
+  background-color: #ff7a1a;
+  border-right: 0.8em solid #ffffff;
+}
+
+/* the flyer sat on a wooden rail to take off */
+.launch-rail {
+  position: absolute;
+  bottom: 33%;
+  left: 36%;
+  width: 30%;
+  height: 0.3em;
+  background-color: #5b4630;
+}
+
+/* the wright flyer: two long wings with struts in between */
+.flyer {
+  position: absolute;
+  z-index: 1;
+  bottom: 34%;
+  left: 44%;
+  width: 11em;
+  height: 1.8em;
+  border-top: 0.4em solid #fffaf0;
+  border-bottom: 0.4em solid #fffaf0;
+  box-shadow: 0 -1px 0 #6b5a3e, 0 1px 0 #6b5a3e;
+}
+
+/* struts */
+.flyer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1em;
+  width: 9em;
+  height: 100%;
+  border-left: 2px solid #4a3a22;
+  border-right: 2px solid #4a3a22;
+}
+
+/* middle struts + the pilot */
+.flyer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 4em;
+  width: 3em;
+  height: 100%;
+  border-left: 2px solid #4a3a22;
+  border-right: 2px solid #4a3a22;
+  background-color: rgba(60, 40, 20, 0.25);
+}
+
+/* little wing in front */
+.flyer-elevator {
+  position: absolute;
+  top: 0.5em;
+  left: -3em;
+  width: 2.2em;
+  height: 0.3em;
+  background-color: #f3ecd8;
+}
+
+/* rudder in the back */
+.flyer-rudder {
+  position: absolute;
+  top: -0.2em;
+  right: -2em;
+  width: 0.3em;
+  height: 1.6em;
+  background-color: #f3ecd8;
+}
+
+.sign-post {
+  position: absolute;
+  bottom: 30%;
+  left: 27%;
+  width: 0.4em;
+  height: 6em;
+  background-color: #5b4630;
+}
+
+.wood-sign {
+  position: absolute;
+  bottom: 44%;
+  left: 20%;
+  padding: 0.3em 0.6em;
+  background-color: #a8743f;
+  border: 0.2em solid #5b4630;
+  border-radius: 3px;
+  color: #fff6e0;
+  font-size: 0.75em;
+  font-weight: bold;
+}
+
+.field-table {
+  position: absolute;
+  bottom: 10%;
+  left: 14%;
+  width: 62%;
+  height: 0.8em;
+  background-color: #765a3d;
+  border-radius: 2px;
+}
+
+
+/* faster & higher - 1930s tower */
+
+.scene-faster {
+  background-color: #c9b48f;
+}
+
+/* wood paneling on the bottom half of the wall */
+.panel-wall {
+  position: absolute;
+  bottom: 26%;
+  left: 0;
+  width: 100%;
+  height: 22%;
+  background-color: #a88a5c;
+  border-top: 0.3em solid #8a6d40;
+}
+
+.old-window {
+  position: absolute;
+  top: 8%;
+  left: 6%;
+  width: 52%;
+  height: 40%;
+  overflow: hidden;
+  background: linear-gradient(#8ec5ea, #e6f4fc);
+  border: 0.5em solid #6b4a2b;
+}
+
+.old-window-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 28%;
+  background-color: #7a9a50;
+}
+
+/* plane outside the window */
+.old-plane {
+  position: absolute;
+  top: 30%;
+  left: 55%;
+  width: 4.5em;
+  height: 0.8em;
+  background-color: #c0c4c8;
+  border-radius: 0.4em;
+}
+
+.old-plane::after {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  left: 1.3em;
+  width: 1.4em;
+  height: 0.35em;
+  background-color: #9aa0a6;
+  box-shadow: 0 -0.5em 0 #9aa0a6;
+}
+
+.old-window-bar {
+  position: absolute;
+  top: 8%;
+  left: 32%;
+  width: 0.4em;
+  height: 42%;
+  background-color: #6b4a2b;
+}
+
+.old-window-crossbar {
+  position: absolute;
+  top: 27%;
+  left: 6%;
+  width: 53%;
+  height: 0.4em;
+  background-color: #6b4a2b;
+}
+
+.wall-clock {
+  position: absolute;
+  top: 26%;
+  left: 62%;
+  width: 3.5em;
+  height: 3.5em;
+  background-color: #f4ecd8;
+  border: 0.3em solid #5a3d24;
+  border-radius: 50%;
+}
+
+.clock-hand {
+  position: absolute;
+  top: 20%;
+  left: 47%;
+  width: 0.2em;
+  height: 35%;
+  background-color: #2b1c0e;
+}
+
+.radio-set {
+  position: absolute;
+  top: 18%;
+  left: 74%;
+  width: 9em;
+  height: 7em;
+  background-color: #5a3d24;
+  border: 0.3em solid #3b2614;
+  border-radius: 1em 1em 0.3em 0.3em;
+}
+
+.radio-grille {
+  position: absolute;
+  top: 0.6em;
+  left: 1em;
+  width: 6.5em;
+  height: 2.2em;
+  border-top: 2px dashed #c9a46a;
+  border-bottom: 2px dashed #c9a46a;
+}
+
+.radio-dial {
+  position: absolute;
+  bottom: 0.8em;
+  left: 1.2em;
+  width: 1.8em;
+  height: 1.8em;
+  background-color: #e8dcc0;
+  border: 0.2em solid #2b1c0e;
+  border-radius: 50%;
+}
+
+.radio-dial-2 {
+  left: 5em;
+}
+
+/* old school microphone on a stand */
+.old-mic {
+  z-index: 1;
+  position: absolute;
+  bottom: 27%;
+  left: 86%;
+  width: 1.6em;
+  height: 2.2em;
+  background-color: #b5b5b5;
+  border: 0.2em solid #555555;
+  border-radius: 0.8em;
+}
+
+.old-mic::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0.55em;
+  width: 0.3em;
+  height: 1.6em;
+  background-color: #555555;
+}
+
+.desk-lamp {
+  z-index: 1;
+  position: absolute;
+  bottom: 27%;
+  left: 4%;
+  width: 3em;
+  height: 1.5em;
+  background-color: #2f6b3a;
+  border-radius: 1.5em 1.5em 0 0;
+}
+
+.desk-lamp::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 1.3em;
+  width: 0.4em;
+  height: 1.6em;
+  background-color: #b8913f;
+}
+
+.wood-desk {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 26%;
+  background-color: #7a5230;
+  border-top: 0.6em solid #94673f;
+}
+
+
+/* jet age - radar room */
+
+.scene-jet {
+  background-color: #3f4d3c;
+}
+
+.ceiling-light {
+  position: absolute;
+  top: 0;
+  left: 42%;
+  width: 8em;
+  height: 0.8em;
+  background-color: #f6f1d0;
+  box-shadow: 0 0 2em #f6f1d0;
+}
+
+.jet-clock {
+  position: absolute;
+  top: 8%;
+  left: 4%;
+  width: 4.5em;
+  height: 4.5em;
+  background-color: #eeeeee;
+  border: 0.35em solid #111111;
+  border-radius: 50%;
+}
+
+.jet-clock-hand {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 40%;
+  height: 0.2em;
+  background-color: #111111;
+}
+
+.wall-board {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: 28%;
+  height: 34%;
+  padding: 0.4em 0.8em;
+  box-sizing: border-box;
+  background-color: #2f3a2d;
+  border: 0.35em solid #1d231b;
+}
+
+.board-title {
+  margin: 0 0 0.4em;
+  color: #f2a541;
+  font-size: 0.7em;
+  font-weight: bold;
+}
+
+.board-row {
+  margin: 0;
+  padding: 0.2em 0;
+  border-bottom: 1px solid #59654f;
+  color: #cfe8c7;
+  font-size: 0.65em;
+  white-space: nowrap;
+}
+
+.scope-housing {
+  position: absolute;
+  top: 10%;
+  left: 20%;
+  width: 14em;
+  height: 14em;
+  background-color: #4b4f47;
+  border: 0.35em solid #22251f;
+  border-radius: 1.2em;
+}
+
+.scope {
+  position: absolute;
+  top: 1.25em;
+  left: 1.25em;
+  width: 11em;
+  height: 11em;
+  overflow: hidden;
+  background-color: #031207;
+  border: 0.25em solid #6b6f66;
+  border-radius: 50%;
+  box-shadow: 0 0 1em #1e7a3a;   /* green glow */
+}
+
+.scope-ring {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  height: 50%;
+  border: 1px solid #1e7a3a;
+  border-radius: 50%;
+}
+
+/* the line spins around the middle like a real radar */
+.scope-sweep {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 2px;
+  background-color: #39ff74;
+  transform-origin: left center;
+  animation: sweep 4s linear infinite;
+}
+
+.scope-blip {
+  position: absolute;
+  width: 0.4em;
+  height: 0.4em;
+  background-color: #39ff74;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+.scope-blip-1 { top: 30%; left: 62%; }
+.scope-blip-2 { top: 66%; left: 34%; animation-delay: 1s; }
+
+.rotary-phone {
+  z-index: 1;
+  position: absolute;
+  bottom: 13%;
+  left: 88%;
+  width: 3em;
+  height: 1.8em;
+  background-color: #111111;
+  border-radius: 1em 1em 0.3em 0.3em;
+}
+
+.rotary-phone::after {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: 0.9em;
+  width: 1.1em;
+  height: 1.1em;
+  background-color: #dddddd;
+  border-radius: 50%;
+}
+
+.jet-desk {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 24%;
+  background-color: #5b4630;
+  border-top: 0.5em solid #765a3d;
+}
+
+
+/* digital cockpit - 80s approach control */
+
+.scene-digital {
+  background-color: #1d2a3a;
+}
+
+.crt {
+  position: absolute;
+  top: 14%;
+  width: 24%;
+  height: 34%;
+  overflow: hidden;
+  background-color: #04140a;
+  border: 0.6em solid #8c8f94;
+  border-radius: 0.6em;
+  box-shadow: inset 0 0 1.5em #0f4a24;
+}
+
+.crt-1 { left: 5%; }
+.crt-2 { left: 38%; }
+.crt-3 { left: 71%; }
+
+/* the little squares are planes, the text next to them is the data tag */
+.crt-blip {
+  position: absolute;
+  width: 0.4em;
+  height: 0.4em;
+  background-color: #39ff74;
+}
+
+.crt-tag {
+  position: absolute;
+  color: #39ff74;
+  font-size: 0.6em;
+  line-height: 1.2;
+}
+
+.crt-blip-1 { top: 25%; left: 15%; }
+.crt-tag-1  { top: 18%; left: 25%; }
+.crt-blip-2 { top: 60%; left: 55%; }
+.crt-tag-2  { top: 53%; left: 65%; }
+.crt-blip-3 { top: 65%; left: 20%; }
+.crt-tag-3  { top: 58%; left: 30%; }
+
+.strip-bay {
+  position: absolute;
+  top: 53%;
+  left: 5%;
+  width: 90%;
+  height: 14%;
+  background-color: #6b6e73;
+  border: 0.3em solid #45484d;
+}
+
+/* paper flight strips in their holders */
+.strip {
+  position: absolute;
+  top: 25%;
+  width: 20%;
+  height: 50%;
+  background-color: #f3efe2;
+  border-left: 0.5em solid #4a90d9;
+}
+
+.strip-1 { left: 3%; }
+.strip-2 { left: 27%; border-left-color: #d9534f; }
+.strip-3 { left: 51%; }
+.strip-4 { left: 75%; border-left-color: #f2a541; }
+
+.keyboard {
+  z-index: 1;
+  position: absolute;
+  bottom: 4%;
+  left: 28%;
+  width: 11em;
+  height: 1.6em;
+  background-color: #c9c4b5;
+  border: 0.2em solid #8d887a;
+  border-radius: 0.2em;
+}
+
+.keyboard::after {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: 0.4em;
+  width: 90%;
+  height: 0.6em;
+  border-top: 2px dashed #8d887a;
+  border-bottom: 2px dashed #8d887a;
+}
+
+.dig-desk {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 26%;
+  background-color: #55585e;
+  border-top: 0.6em solid #6d7077;
+}
+
+
+/* modern skies - tower cab at sunset */
+
+.scene-modern {
+  background-color: #1f2733;
+}
+
+.cab-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(#2b3a67, #f0a868);
+}
+
+/* plane coming in to land */
+.landing-plane {
+  position: absolute;
+  top: 18%;
+  left: 12%;
+  width: 3.5em;
+  height: 0.6em;
+  background-color: #ffffff;
+  border-radius: 0.3em;
+}
+
+.landing-plane::after {
+  content: "";
+  position: absolute;
+  top: -0.35em;
+  left: 1.2em;
+  width: 0.8em;
+  height: 1.3em;
+  background-color: #e3e3e3;
+}
+
+.terminal {
+  position: absolute;
+  top: 40%;
+  left: 60%;
+  width: 30%;
+  height: 10%;
+  background-color: #3b4252;
+  border-top: 0.3em solid #5b6475;
+}
+
+.cab-ground {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 20%;
+  background-color: #3c4a3a;
+}
+
+.cab-runway {
+  position: absolute;
+  top: 58%;
+  left: 5%;
+  width: 90%;
+  height: 6%;
+  background-color: #4a4d55;
+  border-top: 2px dashed #ffffff;
+}
+
+.runway-plane {
+  position: absolute;
+  top: 55%;
+  left: 40%;
+  width: 3em;
+  height: 0.6em;
+  background-color: #ffffff;
+  border-radius: 0.3em;
+}
+
+.cab-frame {
+  position: absolute;
+  top: 0;
+  width: 0.6em;
+  height: 72%;
+  background-color: #1f2733;
+}
+
+.cab-frame-1 { left: 25%; }
+.cab-frame-2 { left: 50%; }
+.cab-frame-3 { left: 75%; }
+
+.plaque-modern {
+  right: auto;
+  left: 3%;
+  top: auto;
+  bottom: 28%;
+}
+
+.flat-screen {
+  position: absolute;
+  bottom: 27%;
+  width: 16%;
+  height: 15%;
+  overflow: hidden;
+  background-color: #0d2238;
+  border: 0.35em solid #222222;
+}
+
+.flat-screen-1 { left: 22%; }
+.flat-screen-2 { left: 62%; }
+
+/* map lines on the screens */
+.map-line {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background-color: #5fb3f0;
+}
+
+.map-dot {
+  position: absolute;
+  top: 35%;
+  left: 40%;
+  width: 0.4em;
+  height: 0.4em;
+  background-color: #f2a541;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+/* headset sitting on the desk */
+.headset {
+  z-index: 1;
+  position: absolute;
+  bottom: 14%;
+  left: 88%;
+  width: 2.4em;
+  height: 1.4em;
+  border: 0.3em solid #222222;
+  border-bottom: none;
+  border-radius: 1.4em 1.4em 0 0;
+}
+
+.cab-desk {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 26%;
+  background-color: #2f3540;
+  border-top: 0.6em solid #444b57;
+}
+
+
+/* where everything sits in each room */
+
+/* pioneers */
+#hs-wright-1903 { left: 18%; bottom: 14%; }
+#hs-bleriot-1909 { left: 34%; bottom: 14%; }
+#hs-airline-1914 { left: 50%; bottom: 16%; }
+#hs-lindbergh-1927 { left: 64%; bottom: 13%; }
+
+/* faster & higher */
+#hs-league-1929 { left: 10%; bottom: 16%; }
+#hs-dc3-1935 { left: 30%; bottom: 14%; }
+#hs-jet-1939 { left: 50%; bottom: 14%; }
+#hs-yeager-1947 { left: 70%; bottom: 14%; }
+
+/* jet age */
+#hs-comet-1952 { left: 5%; bottom: 10%; }
+#hs-faa-1958 { left: 30%; bottom: 11%; }
+#hs-b707-1958 { left: 52%; bottom: 12%; }
+#hs-b747-1969 { left: 70%; bottom: 10%; }
+#hs-concorde-1976 { left: 84%; top: 14%; }
+
+/* digital */
+#hs-dereg-1978 { left: 10%; bottom: 13%; }
+#hs-a320-1987 { left: 42%; bottom: 13%; }
+#hs-b777-1994 { left: 66%; bottom: 13%; }
+
+/* modern */
+#hs-security-2001 { left: 8%; bottom: 12%; }
+#hs-a380-2005 { left: 30%; bottom: 16%; }
+#hs-b787-2009 { left: 52%; bottom: 12%; }
+#hs-adsb-2020 { left: 74%; bottom: 13%; }
+
+
+/* era pages */
+
+.era-intro .years {
+  color: #8a94a3;
+  font-size: 0.6em;
+}
+
+.turning-point {
+  overflow: hidden;   /* keeps the floated photo inside the box */
+}
+
+.year {
+  display: inline-block;
+  padding: 0 0.4em;
+  margin-right: 0.3em;
+  background-color: #1f2d3d;
+  border-radius: 3px;
+  color: #f2a541;
+}
+
+.tp-photo {
+  float: right;
+  width: 40%;
+  margin: 0 0 1em 1.5em;
+}
+
+/* the grey shows until the real photo is in the images folder */
+.tp-photo img {
+  display: block;
+  width: 100%;
+  min-height: 8em;
+  background-color: #dfe5ec;
+  border-radius: 4px;
+}
+
+.tp-photo figcaption {
+  color: #6b7480;
+  font-size: 0.75em;
+}
+
+/* overflow hidden stops the box from sliding under the photo */
+.why {
+  overflow: hidden;
+  padding: 0.5em 1em;
+  background-color: #f6f8fb;
+  border-left: 0.3em solid #f2a541;
+}
+
+.why h3 {
+  margin-top: 0.3em;
+  font-size: 1em;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 1em;
+  font-size: 0.9em;
+}
+
+
+/* timeline table */
+
+.timeline {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1em;
+}
+
+.timeline caption {
+  margin-bottom: 0.5em;
+  color: #6b7480;
+  font-size: 0.85em;
+  text-align: left;
+}
+
+.timeline th {
+  padding: 0.5em;
+  background-color: #1f2d3d;
+  color: #ffffff;
+  text-align: left;
+}
+
+.timeline td {
+  padding: 0.5em;
+  border-bottom: 1px solid #d5dbe3;
+}
+
+.timeline tr:nth-child(even) td {
+  background-color: #f6f8fb;
+}
+
+
+/* form */
+
+.radio-form fieldset {
+  padding: 1em 4%;
+  border: 1px solid #d5dbe3;
+  border-radius: 6px;
+}
+
+.radio-form legend {
+  padding: 0 0.4em;
+  color: #1c2a3b;
+  font-weight: bold;
+}
+
+.radio-form label {
+  display: block;
+  margin-top: 0.9em;
+  font-weight: bold;
+}
+
+.radio-form input[type="text"],
+.radio-form input[type="email"],
+.radio-form select,
+.radio-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4em;
+  border: 1px solid #9fb3c8;
+  border-radius: 4px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1em;
+}
+
+/* script.js adds this when you click into a box */
+.radio-form .in-focus {
+  background-color: #fff8ec;
+  border-color: #f2a541;
+}
+
+.radio-q {
+  margin: 0.9em 0 0;
+  font-weight: bold;
+}
+
+.radio-group label {
+  display: inline;
+  margin-right: 1em;
+  font-weight: normal;
+}
+
+.char-count {
+  margin-top: 0.2em;
+  color: #6b7480;
+  font-size: 0.8em;
+}
+
+.radio-form .btn {
+  margin-top: 1em;
+}
+
+
+/* animations: didn't learn keyframes in this class,
+   I used them for the ocean animation in my titanic project */
+
+@keyframes blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+@keyframes fly-by {
+  0%   { left: -10%; }
+  100% { left: 110%; }
+}
+
+@keyframes ticker {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes sweep {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+/* tablets */
+@media (max-width: 768px) {
+
+  .flights ul {
+    flex-wrap: wrap;
+  }
+
+  .flights li {
+    flex: 1 1 45%;
+  }
+
+  .scene {
+    height: 24em;
+    font-size: 0.8em;
+  }
+
+  /* no hover on touch screens so just show the labels */
+  .media-label {
+    opacity: 1;
+    font-size: 0.65em;
+  }
+}
+
+/* phones */
+@media (max-width: 480px) {
+
+  .board-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-title {
+    font-size: 1.2em;
+  }
+
+  .flights li {
+    flex: 1 1 100%;
+  }
+
+  /* one line each so the board isn't the whole screen */
+  .flights a {
+    flex-direction: row;
+    gap: 0.75em;
+    padding: 0.25em 0.5em;
+  }
+
+  .flights .status {
+    display: none;
+  }
+
+  .scene {
+    height: 20em;
+    font-size: 0.65em;
+  }
+
+  .scene-tower .media-vhs {
+    left: 80%;
+  }
+
+  .ticker {
+    left: 42%;
+    width: 55%;
+  }
+
+  /* tv was hanging off the edge on phones */
+  .crt-tv,
+  .vcr {
+    left: 79%;
+    font-size: 0.7em;
+  }
+
+  /* photo goes above the text instead of beside it */
+  .tp-photo {
+    float: none;
+    width: 100%;
+    margin: 0 0 1em;
+  }
+
+  /* too crowded on a phone, the board still works */
+  .media-label {
+    opacity: 0;
+  }
+
+  .rtb span {
+    display: none;
+  }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Digital Cockpit (1978&ndash;1995): turning points in aviation history.">
+  <title>&lt;p&gt;lane and simple&lt;/p&gt; | The Digital Cockpit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- departures board, same on every page -->
+  <header class="board">
+    <div class="board-top">
+      <a href="index.html" class="site-title">&lt;p&gt;lane and simple&lt;/p&gt;</a>
+      <span class="board-label">DEPARTURES</span>
+    </div>
+    <nav class="flights" aria-label="Eras">
+      <ul>
+        <li><a href="pioneers.html"><span class="flt">FLT 1903</span><span class="dest">THE PIONEERS</span><span class="status">ON TIME</span></a></li>
+        <li><a href="faster-higher.html"><span class="flt">FLT 1929</span><span class="dest">FASTER &amp; HIGHER</span><span class="status">ON TIME</span></a></li>
+        <li><a href="jet-age.html"><span class="flt">FLT 1952</span><span class="dest">THE JET AGE</span><span class="status">ON TIME</span></a></li>
+        <li><a href="digital.html" class="current" aria-current="page"><span class="flt">FLT 1978</span><span class="dest">DIGITAL COCKPIT</span><span class="status">NOW BOARDING</span></a></li>
+        <li><a href="modern.html"><span class="flt">FLT 2001</span><span class="dest">MODERN SKIES</span><span class="status">ON TIME</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <nav class="subnav" aria-label="Page sections">
+    <a href="#tower">Tower</a>
+    <a href="#dereg-1978">1978</a>
+    <a href="#a320-1987">1987</a>
+    <a href="#b777-1994">1994</a>
+  </nav>
+
+  <main>
+
+    <section id="tower" class="scene scene-digital">
+      <h1 class="scene-title">Approach Control, 1980s <span>&#9654; PLAY</span></h1>
+
+      <div class="scene-art" aria-hidden="true">
+        <div class="dig-wall"></div>
+        <div class="plaque plaque-dark">APPROACH CONTROL</div>
+        <div class="crt crt-1">
+          <span class="crt-blip crt-blip-1"></span><span class="crt-tag crt-tag-1">UAL452<br>080 34</span>
+          <span class="crt-blip crt-blip-2"></span><span class="crt-tag crt-tag-2">AAL19<br>120 28</span>
+        </div>
+        <div class="crt crt-2">
+          <span class="crt-blip crt-blip-1"></span><span class="crt-tag crt-tag-1">DAL88<br>060 25</span>
+          <span class="crt-blip crt-blip-3"></span><span class="crt-tag crt-tag-3">N512CP<br>035 12</span>
+        </div>
+        <div class="crt crt-3">
+          <span class="crt-blip crt-blip-2"></span><span class="crt-tag crt-tag-2">TWA841<br>110 30</span>
+        </div>
+        <div class="strip-bay">
+          <span class="strip strip-1"></span><span class="strip strip-2"></span><span class="strip strip-3"></span><span class="strip strip-4"></span>
+        </div>
+        <div class="keyboard"></div>
+        <div class="dig-desk"></div>
+      </div>
+
+      <!-- click these to jump down to each turning point -->
+      <a href="#dereg-1978" id="hs-dereg-1978" class="spot obj-tag">
+        <span class="media-label">1978 &middot; Airline Deregulation</span>
+      </a>
+      <a href="#a320-1987" id="hs-a320-1987" class="spot obj-stick">
+        <span class="media-label">1987 &middot; The Airbus A320 and Fly-by-Wire</span>
+      </a>
+      <a href="#b777-1994" id="hs-b777-1994" class="spot media-floppy">
+        <span class="media-label">1994 &middot; The Boeing 777</span>
+      </a>
+    </section>
+
+    <section class="content era-intro">
+      <h2>The Digital Cockpit <span class="years">1978&ndash;1995</span></h2>
+      <p>This is when computers start showing up everywhere, on the controller's screen, in the cockpit, and even in how planes get designed. Around the same time, a new law changed who could afford to fly.</p>
+    </section>
+
+    <section id="dereg-1978" class="content turning-point">
+      <h2><span class="year">1978</span> Airline Deregulation</h2>
+      <figure class="tp-photo">
+        <img src="images/deregulation.jpg" alt="President Jimmy Carter signing the Airline Deregulation Act of 1978 with people standing around the desk">
+        <figcaption>Photo: U.S. National Archives (Public domain)</figcaption>
+      </figure>
+      <p>In October 1978, the Airline Deregulation Act was signed. Before this, the government decided which routes airlines could fly and how much tickets cost. After it, airlines could pick their own prices and routes.</p>
+      <div class="why">
+        <h3>The importance</h3>
+        <p>Tickets got cheaper and way more people started flying. It's also why airlines started using big hub airports to connect flights.</p>
+      </div>
+      <a href="#tower" class="back">&#9650; Back to Tower</a>
+    </section>
+
+    <section id="a320-1987" class="content turning-point">
+      <h2><span class="year">1987</span> The Airbus A320 and Fly-by-Wire</h2>
+      <figure class="tp-photo">
+        <img src="images/a320.jpg" alt="An Air France Airbus A320 parked with boarding stairs at the door">
+        <figcaption>Photo: Unknown photographer (Public domain)</figcaption>
+      </figure>
+      <p>The Airbus A320 first flew on February 22, 1987, and started carrying passengers in 1988. It was the first airliner with digital fly-by-wire controls. Instead of cables going from the pilot to the wings, the side stick sends signals to computers that move everything.</p>
+      <div class="why">
+        <h3>The importance</h3>
+        <p>The computers can keep the plane from being flown outside of its safe limits. Almost every new airliner works like this now.</p>
+      </div>
+      <a href="#tower" class="back">&#9650; Back to Tower</a>
+    </section>
+
+    <section id="b777-1994" class="content turning-point">
+      <h2><span class="year">1994</span> The Boeing 777</h2>
+      <figure class="tp-photo">
+        <img src="images/boeing-777.jpg" alt="A United Airlines Boeing 777 on the runway">
+        <figcaption>Photo: San Diego Air &amp; Space Museum (Public domain)</figcaption>
+      </figure>
+      <p>The Boeing 777 first flew on June 12, 1994, and started flying passengers with United in 1995. It was the first airliner designed completely on computers. Engineers built it in 3D software instead of making a full size model first.</p>
+      <div class="why">
+        <h3>The importance</h3>
+        <p>Designing it on a computer meant they could catch problems before anything was actually built. Planes have been designed this way ever since.</p>
+      </div>
+      <a href="#tower" class="back">&#9650; Back to Tower</a>
+    </section>
+
+  </main>
+
+  <a href="index.html" class="rtb" title="Return to Base">&#9992; <span>Return to Base</span></a>
+
+  <footer class="footer">
+    <p>&copy; 2026 Dakota Villanueva &middot; CIS 181 Term Project &middot; <a href="liner-notes.html">Liner Notes &amp; Sources</a></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
